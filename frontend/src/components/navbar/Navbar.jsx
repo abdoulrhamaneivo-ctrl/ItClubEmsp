@@ -230,8 +230,8 @@ export default function Navbar() {
           <List sx={{ width: 250, pt: 2 }} onClick={() => setOpen(false)}>
             {liens.filter((l) => !l.membres || user).map((l) => (
               <ListItemButton key={l.cible} component="a"
-                href={l.route ? l.cible : '#'}
-                onClick={(e) => { if (!l.route) { e.preventDefault(); allerVers(l.cible) } }}
+                href={l.route ? l.cible : `/#${l.cible}`}
+                onClick={(e) => { e.preventDefault(); l.route ? navigate(l.cible) : allerVers(l.cible) }}
                 sx={{ borderRadius: 2 }}>
                 <ListItemText primary={l.label} primaryTypographyProps={{ fontWeight: 600, fontSize: '0.92rem' }} />
               </ListItemButton>

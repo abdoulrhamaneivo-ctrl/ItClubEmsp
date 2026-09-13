@@ -12,6 +12,7 @@ import Footer from '../components/footer/Footer'
 import Navbar from '../components/navbar/Navbar'
 import FondGlobalDonnees from '../components/ui-components/FondGlobalDonnees'
 import BarreProgression from '../components/ui-components/BarreProgression'
+import scrollDoux from '../lib/scrollDoux'
 import Hero from '../components/hero/Hero'
 import QuiSommesNous from '../components/quisommesnous/QuiSommesNous'
 import Bureau from '../components/bureau/Bureau'
@@ -111,12 +112,29 @@ function Page404() {
   )
 }
 
-/* ── ScrollToTop : remonte en haut à chaque changement de page,
-      sauf s'il y a un #hash (alors le navigateur gère l'ancre) ── */
+/* ── ScrollToTop : remonte en haut à chaque changement de page.
+      S'il y a un #hash (ex. /#cellules), scrolle vers la section visée
+      au lieu de rester en haut : sans ça, un lien copié ou ouvert dans
+      un nouvel onglet atterrit en haut de l'accueil (bug navbar).
+      Même décalage que la navbar (-76px, voir allerVers). ── */
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    if (!hash) window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' })
+    if (hash) {
+      const cible = decodeURIComponent(hash.replace('#', ''))
+      let essais = 0
+      const chercher = () => {
+        const el = document.getElementById(cible)
+        if (el) {
+          scrollDoux(el.getBoundingClientRect().top + window.scrollY - 76)
+          return
+        }
+        if (++essais < 40) setTimeout(chercher, 150)
+      }
+      setTimeout(chercher, 100)
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' })
+    }
     // Titre d'onglet lisible par page — historique navigateur clair
     const titres = {
       '/': 'IT-CLUB EMSP — Ensemble, innovons, communiquons',
