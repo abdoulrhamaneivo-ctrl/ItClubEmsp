@@ -65,3 +65,8 @@ Avant une mise en production :
 Projet réalisé dans le contexte de l’EMSP. Les contributions doivent respecter les conventions du dépôt et documenter les changements fonctionnels.
 
 **Dépôt :** [abdoulrhamaneivo-ctrl/ItClubEmsp](https://github.com/abdoulrhamaneivo-ctrl/ItClubEmsp)
+
+
+## Architecture et démonstration
+
+- [Vue d’architecture et guide de démonstration](docs/ARCHITECTURE_OVERVIEW.md)
